@@ -22,10 +22,8 @@ public class BallPanel extends Panel implements Runnable, ActionListener {
         }
     }
     public void shake() {
-        synchronized (ballList) {
-            for (Ball ball : ballList) {
-                ball.wakeUp();
-            }
+        synchronized (Ball.MONITOR){
+            Ball.MONITOR.notifyAll();
         }
     }
 

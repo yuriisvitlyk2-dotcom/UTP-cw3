@@ -8,6 +8,7 @@ public abstract class Ball implements Runnable{
     protected int vy;
     protected int speed;
     protected Thread thread;
+    static final Object MONITOR = new Object();
 
     Ball(int x, int y){
         this.x = x;
@@ -35,9 +36,9 @@ public abstract class Ball implements Runnable{
             if (collidingX()){
                 vx = vx * -1;
                 x += vx;
-                synchronized (thread) {
+                synchronized (MONITOR) {
                     try {
-                        thread.wait();
+                        MONITOR.wait();
                     } catch (InterruptedException e) {
                         throw new RuntimeException(e);
                     }
@@ -46,9 +47,9 @@ public abstract class Ball implements Runnable{
             if (collidingY()){
                 vy = vy * -1;
                 y += vy;
-                synchronized (thread) {
+                synchronized (MONITOR) {
                     try {
-                        thread.wait();
+                        MONITOR.wait();
                     } catch (InterruptedException e) {
                         throw new RuntimeException(e);
                     }
