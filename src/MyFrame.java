@@ -25,6 +25,7 @@ public class MyFrame extends Frame {
         add(buttonPanel, BorderLayout.SOUTH);
 
         addBall.addActionListener(ballPanel);
+        shakePanel.addActionListener(e -> ballPanel.shake());
 
         setSize(500,500);
         setVisible(true);

@@ -21,12 +21,36 @@ public class BallPanel extends Panel implements Runnable, ActionListener {
             }
         }
     }
+    public void shake() {
+        synchronized (ballList) {
+            for (Ball ball : ballList) {
+                ball.wakeUp();
+            }
+        }
+    }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        Ball ball = new Ball(getWidth()/2,getHeight()/2) {
+        int startX = getWidth() / 2;
+        int startY = getHeight() / 2;
+
+        Ball ball = new Ball(startX, startY) {
+            @Override
+            protected boolean collidingX() {
+                int nextX = x + vx;
+                return nextX - 5 < 0 || nextX + 5 > getWidth();
+            }
+
+            @Override
+            protected boolean collidingY() {
+                int nextY = y + vy;
+                return nextY - 5 < 0 || nextY + 5 > getHeight();
+            }
         };
-        ballList.add(ball);
+
+        synchronized (ballList) {
+            ballList.add(ball);
+        }
     }
 
     @Override
