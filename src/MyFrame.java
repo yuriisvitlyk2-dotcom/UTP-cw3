@@ -3,13 +3,13 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
 public class MyFrame extends Frame {
-    Panel ballPanel;
+    BallPanel ballPanel;
     Panel buttonPanel;
     Button addBall;
     Button shakePanel;
 
     MyFrame(){
-        ballPanel = new Panel();
+        ballPanel = new BallPanel();
         addBall = new Button("Add Ball");
         shakePanel = new Button("Shake Balls");
 
@@ -21,6 +21,8 @@ public class MyFrame extends Frame {
         setLayout(new BorderLayout());
         add(ballPanel, BorderLayout.CENTER);
         add(buttonPanel, BorderLayout.SOUTH);
+
+        addBall.addActionListener(ballPanel);
 
         setSize(500,500);
         setVisible(true);
