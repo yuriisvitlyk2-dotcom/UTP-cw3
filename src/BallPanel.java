@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.List;
 
 public class BallPanel extends Panel implements Runnable, ActionListener {
-    List<Object> ballList;
+    List<Ball> ballList;
 
     BallPanel(){
         ballList = new ArrayList<>();
@@ -14,16 +14,19 @@ public class BallPanel extends Panel implements Runnable, ActionListener {
     }
 
 
-    public void paint(Graphics item){
-        super.paint(item);
+    public void paint(Graphics g){
         synchronized (ballList){
-            for (Object ball : ballList){}
+            for (Ball ball : ballList){
+                ball.draw(g);
+            }
         }
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-
+        Ball ball = new Ball(getWidth()/2,getHeight()/2) {
+        };
+        ballList.add(ball);
     }
 
     @Override

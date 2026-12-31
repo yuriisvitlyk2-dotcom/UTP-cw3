@@ -14,9 +14,11 @@ public class MyFrame extends Frame {
         shakePanel = new Button("Shake Balls");
 
         buttonPanel = new Panel();
-        buttonPanel.setLayout(new BorderLayout());
-        buttonPanel.add(addBall);
+        buttonPanel.setLayout(new FlowLayout());
         buttonPanel.add(shakePanel);
+        buttonPanel.add(addBall);
+
+
 
         setLayout(new BorderLayout());
         add(ballPanel, BorderLayout.CENTER);
